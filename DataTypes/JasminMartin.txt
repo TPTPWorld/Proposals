@@ -1,0 +1,34 @@
+In the polymorphic case, do you allow nesting? E.g. the Lean type
+    inductive Term (α β : Type) : Type where
+      | var : β → Term α β
+      | fn  : α → List (Term α β) → Term α β
+Notice that the "fn" constructor takes a list of terms. This is OK in Isabelle and Lean.
+But if List is replaced by Set, then the cardinality of Term α β is impossible.
+Nesting can lead to an inconsistent declaration in general -- see e.g.
+        https://www.sciencedirect.com/science/article/abs/pii/B9780444898807500425
+Traytel, Popescu, and I defined a criterion, called BNF, that is used in
+Isabelle/HOL and highly flexible in practice. See
+        https://ieeexplore.ieee.org/document/6280479/
+With nesting comes the issue of emptiness, which is much more difficult to
+establish than without nesting. E.g.
+    inductive Term (α β : Type) : Type where
+      | mk : List (Term α β) → Term α β
+is nonempty, because it has the element "mk []". But if we replace "List" by
+"List1" (lists of length at least one), then the type is empty. See the paper
+        https://link.springer.com/chapter/10.1007/978-3-662-46669-8_15
+for details. My suggestion: Allow nesting, but put the burden on the user to prove it has a
+possible cardinality and is non-empty. Don't expect implementations to catch all SemanticErrors.
+Note again that you already allow nesting on the right-hand side of the function arrow anyway.
+
+What is the semantics w.r.t. induction? For example, from the Peano natural numbers,
+    ! [X] : succ(X) != X
+cannot be proved unless we carry out an induction on X. Should this formula be
+considered provable (my clear preference) or unprovable? Yes, datatypes are inductive.
+
+ADT testers and destructors can be defined in the language itself:
+Yes! No special syntax for these near-trivial functions.
+
+Group declarations of an ADT and its constructors together. This should be strictly enforced 
+for every TPTP file. For mutually recursive datatypes, the datatype declarations come first, 
+then all the constructors (with nothing inbetween). All the constructors for one datatype must 
+come together.

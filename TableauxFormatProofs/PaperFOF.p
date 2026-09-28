@@ -1,11 +1,11 @@
 %------------------------------------------------------------------------------
-fof(a1,axiom,         ~ ( ~ q(b) & ? [X] : s(X) ) ).
+fof(a1,axiom,         ! [Y] : ~ ( ~ q(Y) & ? [X] : s(X) ) ).
 
-fof(a2,axiom,         ( r & q(b) ) => ! [X] : ~ p(X) ).
+fof(a2,axiom,         ( r & ? [Z] : q(Z) ) => ! [X] : ~ p(X) ).
 
-fof(a3,axiom,         p(c) | ! [Y] : ( ~ q(c) & q(Y) ) ).
+fof(a3,axiom,         p(c) | ( ~ q(c) & q(a) ) ).
 
-fof(a4,axiom,         ~ q(c) => ~ q(b) ).
+fof(a4,axiom,         ~ q(c) => ! [W] : ~ q(W) ).
 
 fof(a5,axiom,         p(c) => r ).
 

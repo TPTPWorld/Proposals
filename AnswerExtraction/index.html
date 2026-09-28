@@ -28,7 +28,7 @@ the outermost existentially quantified variables are wanted.
 Questions are written like conjectures, but using the <TT>question</TT> role instead of the 
 <TT>conjecture</TT> role.
 The outermost existentially quantified variables are the ones that the user wants values for, 
-i.e., their sets of instatiations are the answer.
+i.e., their sets of instatiations are the answer, e.g., ...
 <PRE>
     fof(xyz,question, ? [X,Y,Z] : p(X,Y,Z)).
 </PRE>
@@ -37,6 +37,13 @@ i.e., their sets of instatiations are the answer.
     fof(xyz,question, ? [X,Z] : ? [Y] : p(X,Y,Z)).
 </PRE>
 
+In THF there can be universally quantified variables outside the existentially quantified
+variables, e.g., ...
+<PRE>
+    thf(lambda,question, ! [A: $int,B: $int] : ? [R: $int] : ( ($difference @ A @ R) = B ) ).
+</PRE>
+... in which case the answer is a lambda term.
+
 <HR><!-- -------------------------------------------------------------------------------------- -->
 <H2> Answers </H2>
 
@@ -44,6 +51,11 @@ Answers are bindings for the outermost existentially quantified variables.
 <UL>
 <LI> Answers may contain only variables, and symbols from the input formulae. 
      That excludes, e.g., Skolem symbols.
+     This means that there is no answer to ...
+<PRE>
+     fof(some_p,axiom,? [X] : p(X) ).
+     fof(is_there_some_p,questions,? [X] : p(X) ).
+</PRE>
 <P>
 <LI> More general answers are preferred over less general.
      If all terms are answers, a variable should be output.
@@ -65,31 +77,114 @@ Answers are bindings for the outermost existentially quantified variables.
      and the Herbrand Universe in untyped logics (e.g., FOF and CNF), 
 </UL>
 <P>
-For returning answers, two SZS answer forms are proposed:
-<UL>
-<LI> The <TT>AnswerBindings</TT> form for returning answers in tuples
-<LI> The <TT>AnswerFormulae</TT> form for returning answers in the instantiated question
-</UL>
-The answer output lines must be preceded by an
-<A HREF="http://tptp.org/cgi-bin/SeeTPTP?Category=Documents&File=SZSOntology">
-<TT>SZS status</TT> line</A>.
+The answer output lines are in the same style as
+<A HREF="https://tptp.org/UserDocs/SZSOntology/"><TT>SZS</TT></A> status and output lines.
 <P>
 <P>
 <HR><!-- -------------------------------------------------------------------------------------- -->
-<H2> Running Example </H2>
+<H3> The <TT>answers</TT> Tuple Form </H3>
 
-The following problem, from the problem file <TT>ANS001+1</TT>, is used as the running example ...
+The answers are give as a tuple of alternative answer tuples.
+For example:
 <PRE>
-    fof(abc,axiom,p(a,b,c)).
-    fof(def,axiom,p(d,e,f)).
-    fof(ghi_or_jkl,axiom,( p(g,h,i) | p(j,k,l) )).
-    fof(qq,axiom,! [U,V] : q(U,V) ).
-    fof(xyz,question, ? [X,Y,Z] : ! [W] : ( p(X,Y,Z) & q(X,W) ) ).
+fof(abc,axiom,p(a,b,c).
+fof(def,axiom,p(d,e,f).
+fof(xyz,question,? [X,Y,Z] : p(X,Y,Z) ).
 </PRE>
 
-<HR><!-- -------------------------------------------------------------------------------------- -->
-<H3> The <TT>AnswerBindings</TT> Form </H3>
+One answer:
+<PRE>
+% SZS answers Tuple [[X:= a,Y:= b,Z:= c]]
+</PRE>
 
+All answers
+<PRE>
+% SZS answers Tuple [[X:= a,Y:= b,Z:= c],[X:= d,Y:= e,Z:= f]]
+</PRE>
+<P>
+
+Examples:
+<P>
+<TABLE>
+<TR VALIGN=TOP>
+     <TH ALIGN=LEFT WIDTH=20%> Axioms
+     <TH ALIGN=LEFT WIDTH=30%> Question
+     <TH ALIGN=LEFT> Answer
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP> <TD> <TT>p(a,b,c)</TT><BR>
+          <TT>p(d,e,f)</TT>
+<!--
+    fof(ghi_or_jkl,axiom,( p(g,h,i) | p(j,k,l) )).
+    fof(qq,axiom,! [U,V] : q(U,V) ).
+-->
+     <TD> <TT>? [X,Y,Z] : p(X,Y,Z)</TT>
+     <TD> <TT>[[X:= a,Y:= b,Z:= c]]</TT> One answer<BR>
+          <TT>[[X:= a,Y:= b,Z:= c],[X:= d,Y:= e,Z:= f]]</TT> All answers</TT>
+<!--
+    fof(xyz,question, ? [X,Y,Z] : ! [W] : ( p(X,Y,Z) & q(X,W) ) ).
+-->
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>p(a)</TT><BR>
+          <TT>p(b)</TT><BR>
+          <TT>a = b</TT>
+     <TD> <TT>? [X] : ( p(X) & X != a )</TT>
+     <TD> No answer (but compare with <TT>? [X] : ( p(X) & ~$match(X,a) )</TT> below)
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>! [X] : p(X)</TT>
+     <TD> <TT>? [Y] : p(Y)</TT>
+     <TD> <TT>[[Y:= X]]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>? [X] : p(X)</TT>
+     <TD> <TT>? [X] : p(X)</TT>
+     <TD> No answer (Skolem's not permitted).
+          This one is interesting - as a conjecture it's provable, but as a question
+          it's not answerable. I like that!
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>! [Z] : p(Z)</TT>
+     <TD> <TT>? [X] : p(f(X))</TT>
+     <TD> <TT>[X:= Z1]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>p(f(a))</TT>
+     <TD> <TT>? [X] : p(f(X))</TT>
+     <TD> <TT>[X:= a]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
+          <TT>! [X] : mul(id,X) = X</TT><BR>
+          <TT>!&nbsp;[X,Y,Z]&nbsp;:&nbsp;mul(X,mul(Y,Z))&nbsp;=&nbsp;mul(mul(X,Y),Z)</TT>
+     <TD> <TT>? [X] : mul(e1,X) = id</TT>
+     <TD> <TT>[X:= inv(e1)]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
+          <TT>! [X] : mul(id,X) = X</TT><BR>
+          <TT>! [X,Y,Z] : mul(X,mul(Y,Z)) = mul(mul(X,Y),Z)</TT><BR>
+          <TT>! [X] : mul(X,id) = X</TT>
+     <TD> <PRE>? [Z] :
+  ( (mul(e1,e2) = Y) 
+ => (mul(Z,Z) != id) )</PRE>
+     <TD> <PRE>[Z:= 
+      $ite(mul(e1,mul(e2,e1)) = e2,
+           e1,
+           $ite(id = mul(e2,mul(e1,e2))),
+                e1,
+                mul(e1,e2)]</PRE>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> 
+     <TD> <PRE>! [A: $int,B: $int] : 
+? [R: $int] :
+  ( ($difference @ A @ R) = B )</PRE>
+     <TD> <PRE>[^ [A: $int,B: $int] : R:= $uminus($sum($uminus(A),B))]</PRE>
+
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+</TABLE>
+<!--
 The tuple form is ...
 <PRE>
     SZS output start AnswerBindings
@@ -100,8 +195,8 @@ The tuple form is ...
 <PRE>
     % SZS status Success for ANS001+1
     % SZS output start AnswerBindings
-    [bind(X,a),bind(Y,b),bind(Z,c)]
-    [bind(X,d),bind(Y,e),bind(Z,f)]
+    [X:= a,Y:= b,Z:= c]
+    [X:= d,Y:= e,Z:= f]
     % SZS output end AnswerBindings
 </PRE>
 <P>
@@ -109,7 +204,7 @@ Disjunctive answers can also be expressed, e.g., ...
 <PRE>
     % SZS status Success for ANS001+1
     % SZS output start AnswerBindings for ANS001+1
-    [bind(X,g),bind(Y,h),bind(Z,i)] | [bind(X,j),bind(Y,k),bind(Z,l)]
+    [X:= g,Y:= h,Z:= i] | [X:= j,Y:= k,Z:= l]
     % SZS output end InstantiatedFormulae for ANS001+1
 </PRE>
 <P>
@@ -118,13 +213,15 @@ e.g., ...
 <PRE>
     % SZS status Success for ANS001+1
     % SZS output start AnswerBindings
-    [bind(X,a),bind(Y,b),bind(Z,c)]
-    [bind(X,d),bind(Y,e),bind(Z,f)]
-    [bind(X,X),bind(Y,Y),bind(Z,Z)]
+    [X:= a,Y:= b,Z:= c]
+    [X:= d,Y:= e,Z:= f]
+    [X:= X,Y:= Y,Z:= Z]
     % SZS output end AnswerBindings
 </PRE>
 
+-->
 <HR><!-- -------------------------------------------------------------------------------------- -->
+<!--
 <H3> The <TT>InstantiatedFormulae</TT> Answer Form </H3>
 
 The instantiated formulae form provides answers in the TPTP annotated formula format, so that 
@@ -163,93 +260,62 @@ e.g., ...
     % SZS answers end InstantiatedFormulae for ANS001+1
 </PRE>
 <P>
+-->
 <HR><!-- -------------------------------------------------------------------------------------- -->
 <H2> Additional Control </H2>
 
-<H3><TT>$unify</TT></H3>
+<H3><TT>$match</TT></H3>
 
-What we seem to need is <TT>$unify</TT>/2 that (tries to) unify two expressions.
-It would be quite simple to implement (but needs to take symmetry into account if
-equality is used in either argument).
+What we seem to need is <TT>$match</TT>/2 that checks if some constraint term containing the 
+answer variables matches the answer.
+<!--  (but needs to take symmetry into account if equality is used in either argument). -->
+<P>
+Examples:
 <P>
 <TABLE>
-<TR> <TH ALIGN=LEFT WIDTH=20%> Axioms
-     <TH ALIGN=LEFT WIDTH=20%> Question
+<TR VALIGN=TOP>
+     <TH ALIGN=LEFT WIDTH=20%> Axioms
+     <TH ALIGN=LEFT WIDTH=30%> Question
      <TH ALIGN=LEFT> Answer
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>p(a), p(b), a = b</TT>
-     <TD> <TT>? [X] : ( p(X) & X != a )</TT>
-     <TD> No answer
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>p(a), p(b), a = b</TT>
-     <TD> <TT>? [X] : ( p(X) & ~$unify(X,a) )</TT>
-     <TD> <TT>[bind(X,b)]</TT>
-<TR> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
-     <TD> <TT>! [X] : p(X)</TT>
-     <TD> <TT>? [X] : p(X)</TT>
-     <TD> No answer (Skolem's not permitted).
-          This one is interesting - as a conjecture it's provable, but as a question
-          it's not answerable. I like that!
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>! [Z] : p(Z)</TT>
-     <TD> <TT>? [X] : (p(X) & ? [Y] : $unify(X,f(Y)))</TT>
-     <TD> <TT>[bind(X,Z)]</TT>
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>p(f(a))</TT>
-     <TD> <TT>? [X] : (p(X) & ? [Y] : $unify(X,f(Y)))</TT>
-     <TD> <TT>[bind(X,f(a))]</TT>
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>! [Z] : p(Z)</TT>
-     <TD> <TT>? [X] : p(f(X))</TT>
-     <TD> <TT>[bind(X,Z1)]</TT>
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>p(f(a))</TT>
-     <TD> <TT>? [X] : p(f(X))</TT>
-     <TD> <TT>[bind(X,a)]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>p(a)</TT><BR>
+          <TT>p(b)</TT><BR>
+          <TT>p(c)</TT>
+     <TD> <TT>? [X] : ( p(X) & ( $match(X,a) | $match(X,d) ) )</TT>
+     <TD> <TT>[X:= a]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
-     <TD> Aunt Agatha
-     <TD> <PRE>? [X] : 
-  ( killed(X,agatha) 
-  & ( $unify(X,agatha) 
-    | $unify(X,butler) 
-    | $unify(X,charles) ) )</PRE>
-     <TD> <TT>[bind(X,agatha)]</TT>
-<TR> <TD COLSPAN=3> <HR>
-<TR> <TD> <TT>p(a) & p(b)</TT>
-     <TD> <TT>? [X] : ( p(X) & ~$unify(X,a))</TT>
-     <TD> <TT>[bind(X,b)]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>p(a)</TT><BR>
+          <TT>p(b)</TT><BR>
+          <TT>a = b</TT>
+     <TD> <TT>? [X] : ( p(X) & ~$match(X,a) )</TT>
+     <TD> <TT>[X:= b]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
-     <TD> <TT>Axioms for arrays, Swap array elements, array, indices i, j</TT>
-     <TD> <TT>? [X: $o] : (X => (array[i] != array[j]))</TT><BR>
-          Switch the contents of array[i] and array[j] such that the resultant array is different.
-     <TD> <TT>[bind(X,(i != j) & (array[i] != array[j])]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>! [Z] : p(Z)</TT>
+     <TD> <TT>? [X] : ( p(X) & ? [Y] : $match(X,f(Y)) )</TT>
+     <TD> <TT>[X:= Z]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
-     <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
-          <TT>! [X] : mul(id,X) = X</TT><BR>
-          <TT>!&nbsp;[X,Y,Z]&nbsp;:&nbsp;mul(X,mul(Y,Z))&nbsp;=&nbsp;mul(mul(X,Y),Z)</TT>
-     <TD> <TT>? [X] : mul(e1,X) = id</TT>
-     <TD> <TT>[bind(X,inv(e1))]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>p(f(Y,Z))</TT>
+     <TD> <TT>? [X] : ( p(f(X,b)) & $match(f(X,b),f(b,b)))</TT>
+     <TD> <TT>[X:= b]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
-     <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
-          <TT>! [X] : mul(id,X) = X</TT><BR>
-          <TT>! [X,Y,Z] : mul(X,mul(Y,Z)) = mul(mul(X,Y),Z)</TT><BR>
-          <TT>! [X] : mul(X,id) = X</TT>
-     <TD> <PRE>? [Z] :
-  ( (mul(e1,e2) = Y) 
- => (mul(Z,Z) != id) )</PRE>
-     <TD> <PRE>[bind(Z,
-      $ite(mul(e1,mul(e2,e1)) = e2,
-           e1,
-           $ite(id = mul(e2,mul(e1,e2))),
-                e1,
-                mul(e1,e2))))]</PRE>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>p(f(Y,Z))</TT>
+     <TD> <TT>? [X] : ( p(f(X,b)) & $match(f(X,b),f(b,Y)))</TT>
+     <TD> No answer, because <TT>Y</TT> represents all terms.
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP>
+     <TD> <TT>p(f(a))</TT>
+     <TD> <TT>? [X] : ( p(X) & ? [Y] : $match(X,f(Y)))</TT>
+     <TD> <TT>[X:= f(a)]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 </TABLE>
+Previously the proposal was for <TT>$unify</TT>/2, but then a constraint term <TT>f(a,X)</TT>
+would allow the answer <TT>f(Y,b)</TT> in which <TT>Y</TT> represents all terms, not only the
+required <TT>a</TT> from the constraint term.
 
 <H3><TT>$contains</TT></H3>
 
@@ -257,31 +323,31 @@ Petra would also like <TT>$contains</TT>/2 that tests if a certain symbol occurs
 It would be quite simple to implement.
 <P>
 <TABLE>
-<TR> <TH ALIGN=LEFT WIDTH=20%> Axioms
+<TR VALIGN=TOP> <TH ALIGN=LEFT WIDTH=20%> Axioms
      <TH ALIGN=LEFT WIDTH=20%> Question
      <TH ALIGN=LEFT> Answer
-<TR> <TD COLSPAN=3> <HR>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
      <TD> <TT>sunday | monday</TT><BR>
           <TT>monday => workshop(vampire)</TT><BR>
           <TT>sunday => workshop(arcade)</TT><BR>
      <TD> <TT>? [X]: workshop(X)</TT>
-     <TD> <TT>[bind(X,$ite(workshop(vampire),vampire,arcade))]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>[X:= $ite(workshop(vampire,vampire,arcade))]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
      <TD> <TT>sunday | monday</TT><BR>
           <TT>monday => workshop(vampire)</TT><BR>
           <TT>sunday => workshop(arcade)</TT><BR>
      <TD> <TT>? [X]: ( workshop(X) & ~$contains(X,workshop) )</TT>
-     <TD> <TT>[bind(X,vampire)] | [bind(X,arcade)]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>[X:= vampire] | [X:= arcade]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
      <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
           <TT>! [X] : mul(id,X) = X</TT><BR>
           <TT>!&nbsp;[X,Y,Z]&nbsp;:&nbsp;mul(X,mul(Y,Z))&nbsp;=&nbsp;mul(mul(X,Y),Z)</TT>
      <TD> <TT>?&nbsp;[X]:&nbsp;mul(X,&nbsp;mul(inv(a),&nbsp;inv(b)))&nbsp;!=&nbsp;id</TT>
-     <TD> <TT>[bind(X,inv(mul(inv(a), inv(b)))]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>[X:= inv(mul(inv(a), inv(b)))]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 <TR VALIGN=TOP>
      <TD> <TT>! [X] : mul(inv(X),X) = id</TT><BR>
           <TT>! [X] : mul(id,X) = X</TT><BR>
@@ -289,8 +355,8 @@ It would be quite simple to implement.
      <TD> <PRE>? [X]: 
   ( mul(X, mul(inv(a), inv(b))) != id
   & ~contains(X,inv) )</PRE>
-     <TD> <TT>[bind(X,TBA)]</TT>
-<TR> <TD COLSPAN=3> <HR>
+     <TD> <TT>[X:= TBA]</TT>
+<TR VALIGN=TOP> <TD COLSPAN=3> <HR>
 </TABLE>
 <P>
 <HR><!-- -------------------------------------------------------------------------------------- -->

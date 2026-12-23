@@ -1,0 +1,169 @@
+list-of-lists/flattenId.p % SZS status Timeout
+matrices/list-add-assoc.p % SZS status TypeCheck
+matrices/matrix-add-com.p % SZS status TypeCheck
+matrices/list-add-com.p % SZS status TypeCheck
+matrices/matrix-add-assoc.p % SZS status TypeCheck
+matrices/matrix-mult-assoc.p line 21, characters 22-23: syntax error
+list-app-nil/list-app-nil-indinst.p % SZS status TypeCheck
+list-app-nil/list-app-nil-base.p % SZS status TypeCheck
+list-app-nil/list-app-nil.p % SZS status Timeout
+list-app-nil/list-app-nil-indstep.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem-base-step2.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem-base.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep3.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem-base-step1.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem-indstep5.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem-indstep.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep6.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indinst.p % SZS status TypeCheck
+list-rev-invol-lem/list-rev-invol-lem.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep1.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep7.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-base-step3.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep4.p % SZS status Timeout
+list-rev-invol-lem/list-rev-invol-lem-indstep2.p % SZS status Timeout
+choice-no-fp/dchoice_no_fp_fin2_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin6.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin1_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin4.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin7.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin5_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin2.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin1.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin8.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin5.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin6_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin0_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin9_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin0.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin4_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin8_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin3.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin9.p % SZS status TypeCheck
+choice-no-fp/dchoice_no_fp_fin7_min.p % SZS status Incomplete
+choice-no-fp/dchoice_no_fp_fin3_min.p % SZS status Incomplete
+lash-test/depimp/depimp2.p % SZS status TypeCheck
+lash-test/depimp/depimp.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_15.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_14.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_8.p % SZS status Incomplete
+lash-test/typecheck/dhol_test_12.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_13.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_10.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_11.p % SZS status TypeCheck
+lash-test/typecheck/dhol_test_9.p % SZS status TypeCheck
+lash-test/prove/dhol_test_5.p % SZS status TypeCheck
+lash-test/prove/dhol_test_2.p % SZS status TypeCheck
+lash-test/prove/dhol_test_1.p % SZS status TypeCheck
+lash-test/prove/dhol_test_3.p % SZS status TypeCheck
+lash-test/prove/dhol_test_1_neg.p % SZS status TypeCheck
+lash-test/prove/dhol_test_4.p % SZS status TypeCheck
+lash-test/prove/dhol_test_4_neg.p % SZS status TypeCheck
+lash-test/prove/smart_dhol_test_4.p % SZS status TypeCheck
+lash-test/prove/dhol_test_7.p % SZS status TypeCheck
+lash-test/prove/dhol_test_6_neg.p % SZS status TypeCheck
+lash-test/prove/dhol_test_6.p % SZS status TypeCheck
+lash-test/prove/dhol_test_5_neg.p % SZS status Incomplete
+lash-test/prove/dhol_test_3_neg.p % SZS status TypeCheck
+lash-test/prove/smart_dhol_test_1.p % SZS status Incomplete
+lash-test/prove/smart_dhol_test_3.p % SZS status TypeCheck
+lash-test/prove/dhol_test_6_var.p % SZS status TypeCheck
+lash-test/prove/smart_dhol_test_2.p % SZS status Error
+lash-test/prove/smart_dhol_test_5.p % SZS status TypeCheck
+lash-test/prove/dhol_test_7_neg.p % SZS status TypeCheck
+lash-test/prove/dhol_test_2_neg.p % SZS status TypeCheck
+choice-list/dchoice_list_hd.p % SZS status Incomplete
+choice-list/dchoice_list_nonempty.p % SZS status Timeout
+choice-list/dchoice_list_empty.p % SZS status TypeCheck
+list-app-assoc/list-app-assoc-indinst.p % SZS status Timeout
+list-app-assoc/list-app-assoc-indstep2.p % SZS status TypeCheck
+list-app-assoc/list-app-assoc.p % SZS status TypeCheck
+list-app-assoc/list-app-assoc-indstep3.p % SZS status Timeout
+list-app-assoc/list-app-assoc-indstep5.p % SZS status Timeout
+list-app-assoc/list-app-assoc-base.p % SZS status TypeCheck
+list-app-assoc/list-app-assoc-indstep1.p % SZS status Timeout
+list-app-assoc/list-app-assoc-indstep4.p % SZS status TypeCheck
+list-rev-invol/list-rev-invol-step2.p % SZS status Timeout
+list-rev-invol/list-rev-invol.p % SZS status TypeCheck
+list-rev-invol/list-rev-invol-step4.p % SZS status TypeCheck
+list-rev-invol/list-rev-invol-step5.p % SZS status TypeCheck
+list-rev-invol/list-rev-invol-step1.p % SZS status Timeout
+list-rev-invol/list-rev-invol-step3.p % SZS status TypeCheck
+cat-rrb/category-theory-lemmas-dhol_4.p % SZS status TypeCheck
+cat-rrb/category-theory-lemmas-dhol_1.p % SZS status TypeCheck
+cat-rrb/category-theory-lemmas-dhol_2.p % SZS status TypeCheck
+cat-rrb/category-theory-lemmas-dhol_5.p % SZS status TypeCheck
+cat-rrb/category-theory-lemmas-dhol_3.p % SZS status TypeCheck
+poly/list-app-nil/list-app-nil-indinst.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/list-app-nil-base.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/list-app-nil.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/list-app-nil-indstep.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest5.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest4.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest3.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest6.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-nil/tests/typeCheckTest2.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-subBTStep3.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/bad_tree.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-base-lemma.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-RTStep.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-base-BTLeaf.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-subBTStep1.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-base-RTLeaf.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-base.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-composedBTStep.p % SZS status Inappropriate Polymorphic type detected
+poly/red-black-tree/rbt-rev-invol-subBTStep2.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indinst.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep2-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep2.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-base-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep3.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep5-typeInstantiated_alt.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indinst-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep5.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep5-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-base.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep1-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep4-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep1.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-typeInstantiated_alt.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep4.p % SZS status Inappropriate Polymorphic type detected
+poly/list-app-assoc/list-app-assoc-indstep3-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step2.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step5-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step4-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step3-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step5-typeInstantiated_alt.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step4.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step5.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step1.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step1-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step3.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/list-rev-invol/list-rev-invol-step2-typeInstantiated.p % SZS status Inappropriate Polymorphic type detected
+poly/question.p % SZS status Inappropriate Polymorphic type detected
+choice-basic/dchoice_choice_nq.p % SZS status Incomplete
+choice-basic/dskolem1.p % SZS status TypeCheck
+choice-basic/choice1.p % SZS status TypeCheck
+choice-basic/dchoice_choice_def1.p % SZS status TypeCheck
+choice-basic/fin2swap1.p % SZS status Incomplete
+choice-basic/dchoice_choice_eq2.p % SZS status TypeCheck
+choice-basic/dchoice_choice_eq1.p % SZS status TypeCheck
+choice-basic/dchoice_choice_def3.p % SZS status TypeCheck
+choice-basic/fin2swap1lem.p % SZS status TypeCheck
+choice-basic/fin2nofp.p % SZS status TypeCheck
+choice-basic/dchoice_choice_def2.p % SZS status Timeout
+list-app-assoc-m1/list-app-assoc-m1-step5.p % SZS status Timeout
+list-app-assoc-m1/list-app-assoc-m1-step1.p % SZS status Timeout
+list-app-assoc-m1/list-app-assoc-m1-step4.p % SZS status TypeCheck
+list-app-assoc-m1/list-app-assoc-m1-step2.p % SZS status Timeout
+list-app-assoc-m1/list-app-assoc-m1-step3.p % SZS status Timeout
+rocq-problems/fin_r.p % SZS status Timeout
+rocq-problems/fin_l.p % SZS status Timeout
+rocq-problems/fin_lr.p % SZS status Timeout
+rocq-problems/fin.ax % SZS status TypeCheck

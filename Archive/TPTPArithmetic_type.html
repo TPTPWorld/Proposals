@@ -1,0 +1,532 @@
+<HTML>
+<HEAD>
+<TITLE>TPTP Format for Interpreted Arithmetic</TITLE>
+</HEAD>
+<BODY ALIGN=JUSTIFY>
+<HR><!-- ------------------------------------------------------------------ -->
+<CENTER>
+<H1>TPTP Format for Interpreted Arithmetic</H1>
+</CENTER>
+
+<H3> Introduction </H3>
+The (new) TPTP syntax has features that were designed to facilitate the
+addition of interpreted functions and predicates for arithmetic.
+Specifically, 
+(i)&nbsp;numbers have their own name space, and are assumed to be distinct, and
+(ii)&nbsp;interpreted functions and predicates have their own name space.
+This proposal is is to extend the TPTP syntax with interpreted functions and 
+predicates for integer, rational, and real arithmetic.
+The proposed functions and predicates may be used for "doing" arithmetic - 
+evaluation of expressions, and also for reasoning "about" arithmetic
+(see the <A HREF="#Axioms">section about axioms</A> below).
+This proposal is minimal, in an effort to keep the entry barrier low. 
+The choices made allow for conservative extensions in the future.
+<P>
+Arithmetic must be done in the context of 
+<A HREF="TypedFOF.html">TFF logic</A>, which supports the predefined types
+<!-- OMIT FOR NOW
+<TT>$nat1</TT>, <TT>$nat0</TT>, 
+-->
+<TT>$int</TT>, <TT>$rat</TT>, and <TT>$real</TT>.
+Using TFF enforces types and semantics that separate 
+<!-- OMIT FOR NOW
+<TT>$nat1</TT> from <TT>$nat0</TT> from 
+-->
+<TT>$int</TT> from <TT>$rat</TT> from <TT>$real</TT> from <TT>$i</TT> from <TT>$o</TT>.
+If arithmetic is not done in the context of TFF, then the domain of every
+interpretation is the integers/rationals/reals.
+Here are some strange cases that show what can happen if you don't use a
+type system:
+<UL>
+<LI> <TT>! [X] : X = a</TT> is unsatisfiable if <TT>X</TT> in an integer,
+     but satisfiable otherwise.
+<LI> <TT> ! [X] : X &lt; X+1</TT> will not hold automatically.
+<LI> The conjecture <TT>? [X] : X != a</TT> ...
+     <UL>
+     <LI> Is CounterSatisfiable if there are no types and no integers in the
+          problem.
+     <LI> Is a Theorem if there are no types and there are some integers in
+          the problem.
+     <LI> Is a Theorem if there are types and <TT>X</TT> and <TT>a</TT> are
+          both integers.
+     <LI> Is CounterSatisfiable if there are types and <TT>X</TT> and 
+          <TT>a</TT> are not integers.
+     </UL>
+     The first two cases show why it might be considered insane to do 
+     arithmetic without types - the status can be changed by adding an 
+     axiom that has an integer in it. 
+     If <TT>a</TT> is not intended to be an integer, then there's unsoundness
+     wrt proving.
+</UL>
+<P>
+The numbers are unbounded and the reals of of infinite precision (rather 
+than some specific implementation such as 32 bit 2's complement integer, or
+IEEE floating point).
+Systems that implement some limited arithmetic, e.g., 32 bit, must halt in
+an <A HREF="http://www.cs.miami.edu/~tptp/cgi-bin/DVTPTP2WWW/view_file.pl?Category=Documents&File=SZSOntology">
+SZS error state</A> if they hit overflow.
+<!--
+Cesare says "Determining SAT/UNS with reals requires only rational arithmetic.
+Computing and printing answers is worse, especially infinitely precise reals.
+
+Cesare says "Always, at least in the SMT-LIB theory called "Real". That theory  
+models the mathematical real numbers. So there are no issues of  
+precision to consider.
+ From the point of view of SMT solvers this means that to support  
+Real they have to implement infinite precision rational numbers,  
+floating point numbers will not do. (SMT-COMP explicitly included at  
+some point benchmarks that would break a solver that used FP numbers  
+to represent rational constants.) 
+Incidentally, we have just started working on a theory of floating
+point numbers. There, precision issues will be modeled according to
+the IEEE standard."
+-->
+<P>
+The following interpreted predicates and interpreted functions are proposed for 
+the TPTP syntax.
+Each symbol is suffixed to indicate the type of numbers in the arguments
+and produced by functions.
+A <TT>_int</TT> suffix on indicates integers,
+a <TT>_rat</TT> suffix on indicates rationals, 
+and
+a <TT>_real</TT> suffix indicates reals.
+Thus, for example <TT>$plus_int</TT>/2 takes two integer arguments and
+returns an integer, while <TT>$minus_real</TT>/2 takes two real arguments
+and returns a real.
+In the table below a <TT>*</TT> is used in place of specific suffixes.
+Comparators, e.g., <TT>$less_rat</TT>/2, return a <TT>$o</TT>.
+There are coercion functions to convert integers to rationals and reals,
+and rationals to reals.
+There are functions to convert reals and rationals to integers.
+<P>
+At this stage all the functions are written in prefix form.
+The general issue of flexible specification of infix operators in the
+TPTP syntax is an orthogonal issue, which must be addressed separately.
+<P>
+<TABLE BORDER=1 CELLSPACING=0 CELLPADDING=2>
+<TR VALIGN=TOP>
+     <TH ALIGN=LEFT> Symbol
+     <TH ALIGN=LEFT> Operation
+     <TH ALIGN=LEFT> Number types
+     <TH ALIGN=LEFT> Comments,&nbsp;examples<TT>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</TT>-
+<TR VALIGN=TOP>
+     <TD> $int
+     <TD> The type of integers
+     <TD> 
+     <TD> <TT>123</TT>, <TT>-123</TT><BR>
+          <PRE>
+&lt;integer>            ::- (&lt;signed_integer>|&lt;unsigned_integer>)
+&lt;signed_integer>     ::- &lt;sign>&lt;unsigned_integer>
+&lt;unsigned_integer>   ::- &lt;decimal_natural>
+&lt;decimal_natural>    ::: ([0]|&lt;non_zero_numeric>&lt;numeric>*)
+&lt;sign>               ::: [+-]
+<TR VALIGN=TOP>
+     <TD> $rat
+     <TD> The type of rationals
+     <TD> 
+     <TD> <TT>123/456</TT>, <TT>-123/456</TT>, <TT>123/-456</TT>, 
+          <TT>-123/-456</TT>
+          <PRE>
+&lt;rational>           ::- &lt;integer>[/]&lt;integer> </PRE>
+          If the denominator is <TT>0</TT>, that's a syntax error.
+          If the denominator evaluates to 0, that's a runtime error.
+<TR VALIGN=TOP>
+     <TD> $real
+     <TD> The type of reals
+     <TD> 
+     <TD> <TT>123.456</TT>, <TT>-123.456</TT>,<BR>
+          <TT>123.456E789</TT>, <TT>123.456e789</TT>,
+          <TT>-123.456E789</TT>, <BR>
+          <TT>123.456E-789</TT>, <TT>-123.456E-789</TT>
+          <PRE>
+&lt;real>               ::- (&lt;decimal_fraction>|&lt;decimal_exponent>)
+&lt;decimal_exponent>   ::: (&lt;decimal>|&lt;decimal_fraction>)&lt;exponent>&lt;decimal>
+&lt;decimal_fraction>   ::: &lt;decimal>&lt;dot_decimal>
+&lt;decimal>            ::: (&lt;signed_decimal>|&lt;decimal_natural>)
+&lt;signed_decimal>     ::: &lt;sign>&lt;decimal_natural>
+&lt;dot_decimal>        ::: [.]&lt;numeric>&lt;numeric>*
+&lt;exponent>           ::: [Ee]</PRE>
+<TR VALIGN=TOP>
+     <TD> <TT>=</TT> (infix)
+     <TD> Comparison&nbsp;of&nbsp;two&nbsp;numbers.
+     <TD> <TT>=</TT>&nbsp;is&nbsp;adhoc&nbsp;polymorphic
+     <TD> See the <A HREF="TypedFOF.html">type system</A>.
+<TR VALIGN=TOP>
+     <TD> <TT>$less_*</TT>/2
+     <TD> Comparison&nbsp;of&nbsp;two&nbsp;numbers.
+     <TD> <TT>*</TT>&nbsp;=&nbsp;{<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$lesseq_*</TT>/2
+     <TD> Comparison of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$greater_*</TT>/2
+     <TD> Comparison of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$greatereq_*</TT>/2
+     <TD> Comparison of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> <TT>$less_*</TT>, <TT>$lesseq_*</TT>, <TT>$greater_*</TT>,
+          and <TT>$greatereq_*</TT> are related by<BR>
+          &nbsp;&nbsp;<TT>! [X,Y] : ( $lesseq_*(X,Y) <=> ( $less_*(X,Y) | X = Y ) )</TT><BR>
+          &nbsp;&nbsp;<TT>! [X,Y] : ( $greater_*(X,Y) <=> $less_*(Y,X) )</TT><BR>
+          &nbsp;&nbsp;<TT>! [X,Y] : ( $greatereq_*(X,Y) <=> $lesseq_*(Y,X) )</TT><BR>
+          i.e, only <TT>$less_*</TT> and equality need to be implemented
+          to get all four relational operators.
+<TR VALIGN=TOP>
+     <TD> <TT>$uminus_*</TT>/1
+     <TD> Unary minus of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$plus_*</TT>/2
+     <TD> Addition of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<!-- ---- OMIT FOR NOW
+<TR VALIGN=TOP>
+     <TD> <TT>$succ_*</TT>/2
+     <TD> Successor of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+-->
+<TR VALIGN=TOP>
+     <TD> <TT>$minus_*</TT>/2
+     <TD> Subtraction of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD <TT>$uminus_*</TT>, <TT>$plus_*</TT>, and <TT>$minus_*</TT> are 
+          related by<BR>
+          &nbsp;&nbsp;<TT>! [X,Y] : $minus_*(X,Y) = $plus_*(X,$uminus_*(Y))</TT><BR>
+          i.e, only <TT>$uminus_*</TT> and <TT>$plus_*</TT> need to 
+          be implemented to get all three additive operators.
+<!-- ---- OMIT FOR NOW
+<TR VALIGN=TOP>
+     <TD> <TT>$pred_*</TT>/2
+     <TD> Predecessor of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+-->
+<TR VALIGN=TOP>
+     <TD> <TT>$times_*</TT>/2
+     <TD> Multiplication of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<!-- ---- OMIT FOR NOW
+<TR VALIGN=TOP>
+     <TD> <TT>$divide_*</TT>/2
+     <TD> Division of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> This is a partial function, being undefined for zero divisors.
+<TR VALIGN=TOP>
+     <TD> <TT>$remainder_int</TT>/2
+     <TD> Integer remainder after integer division.
+     <TD> 
+     <TD> This is a partial function, being undefined for zero divisors.
+          <TT>$divide_int</TT> and <TT>$remainder_int</TT> are related by<BR>
+          &nbsp;&nbsp;<TT>! [N,D] : $plus_int($times_int($divide_int(N,D),D),$remainder_int(N,D)) = N</TT><BR>
+          <TT>$remainder_int</TT> has the properties that
+          <PRE>
+    ! [N,D] :
+      ( $greater_int(D,0)
+     => ( $greater_int(D,$remainder_int(N,D)) 
+        & $greatereq_int($remainder_int(N,D),0) ) )
+
+    ! [N,D] : 
+      ( $less_int(D,0) 
+     => ( $less_int(D,$remainder_int(N,D)) 
+        & $lesseq_int($remainder_int(N,D),0) ) ) </PRE>
+     i.e., the remainder lies between 0 and the divisor.
+          Examples:
+          <PRE>
+    $divide_int(13,5) = 2      $remainder_int(13,5) = 3
+    $divide_int(-13,5) = -3    $remainder_int(-13,5) = 2
+    $divide_int(13,-5) = -3    $remainder_int(13,-5) = -2
+    $divide_int(-13,-5) = 3    $remainder_int(-13,-5) = -2 </PRE>
+          <P>
+          <EM>Should we also support modulo?</EM>
+<TR VALIGN=TOP>
+     <TD> <TT>$abs_*</TT>/1
+     <TD> Absolute value of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> <TT>$abs_*</TT> is related to other operators by
+          <PRE>
+    ! [X] :
+      ( ( $less_*(0,X)
+       => $abs_*(X) = X )
+      & ( X = 0
+       => $abs_*(X) = 0 )
+      & ( $less_*(X,0)
+       => $abs_*(X) = $uminus_*(X) ) ) </PRE>
+         i.e, <TT>$abs_*</TT> can be implemented in terms of other operators.
+<TR VALIGN=TOP>
+     <TD> <TT>$min_*</TT>/2
+     <TD> Smallest (towards negative infinity) of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$max_*</TT>/2
+     <TD> Largest (towards positive infinity) of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$pow_*</TT>/2
+     <TD> Exponentiation of two numbers.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> Note: <TT>0<SUP>0</SUP> = 1</TT>.
+-->
+<TR VALIGN=TOP>
+     <TD> <TT>$eval_*</TT>/2
+     <TD> Evaluates the first argument and unifies the answer
+         with the second
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> Example: <TT>$eval_int($plus_int(4,5),X)</TT> succeeds 
+          with <TT>X</TT> set to 9.
+          This allows a relational form of mathematics, and is also
+          necessary for "forcing" evaluation. For example, the
+          conjecture ... 
+<PRE>fof(do,conjecture, ? [X] : $plus_int(2,3) = X).</PRE>
+          ... could be proved without setting X to 5. By using the
+          <TT>$eval_*</TT>/2 predicate ...
+<PRE>fof(do,conjecture, ? [X] : $eval_int($plus_int(2,3),X)).</PRE>
+          ... the ATP system is forced to do the evaluation.
+<TR VALIGN=TOP>
+     <TH COLSPAN=4> Everything above here can be done for purely integer 
+          arithmetic
+<!-- ---- OMIT FOR NOW
+<TR VALIGN=TOP>
+     <TD> <TT>$sqrt_*</TT>/1
+     <TD> Real square root of a number
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> This is a partial function, being undefined for negative numbers.
+<TR VALIGN=TOP>
+     <TD> <TT>$log10_*</TT>/1
+     <TD> Real logarithm of a number, base <TT>10</TT> 
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$e_real</TT>/0
+     <TD> Real constant <TT>e</TT>
+     <TD> 
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$exp_*</TT>/1
+     <TD> Exponentiation of a number base <TT>e</TT>.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$log_*</TT>/1
+     <TD> Real logarithm of a number, base <TT>e</TT> 
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$pi_real</TT>/0
+     <TD> Real constant <TT>pi</TT>
+     <TD> 
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$sin_*</TT>/1
+     <TD> Real sine of a number (in radians).
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$cos_*</TT>/1
+     <TD> Real cosine of a number (in radians).
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$tan_*</TT>/1
+     <TD> Real tangent of a number (in radians).
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$asin_*</TT>/1
+     <TD> Real inverse sine (in radians) of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$acos_*</TT>/1
+     <TD> Real inverse cosine (in radians) of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$atan_*</TT>/1
+     <TD> Real inverse tangent (in radians) of a number.
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>,<TT>real</TT>}
+     <TD>
+<TR VALIGN=TOP>
+     <TD> <TT>$ceil_*</TT>/1
+     <TD> The smallest integer not less than the parameter
+     <TD> <TT>*</TT> = {<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$floor_*</TT>/1
+     <TD> The largest integer not greater than the parameter
+     <TD> <TT>*</TT> = {<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$round_*</TT>/1
+     <TD> Integer rounding of a number
+     <TD> <TT>*</TT> = {<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+-->
+<TR VALIGN=TOP>
+     <TD> <TT>$is_int_*</TT>/1
+     <TD> True when the argument coincides with an integer
+     <TD> <TT>*</TT> = {<TT>rat</TT>,<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$is_rat_*</TT>/1
+     <TD> True when the argument coincides with a rational
+     <TD> <TT>*</TT> = {<TT>real</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$to_rat_*</TT>/1
+     <TD> Coerce a number to rational
+     <TD> <TT>*</TT> = {<TT>int</TT>}
+     <TD> 
+<TR VALIGN=TOP>
+     <TD> <TT>$to_real_*</TT>/1
+     <TD> Coerce a number to real
+     <TD> <TT>*</TT> = {<TT>int</TT>,<TT>rat</TT>}
+     <TD> 
+</TABLE>
+
+<!--
+One option for semantics:
+The semantics is that of unbounded integer arithmetic, with all (and only)
+integers in the domain of interpretation.
+Why - if not you have to have a type system, because without a type
+system $plus_int(7,cat) has to be interpreted, so cat has to be
+interpreted as an integer.
+Hmmmm, why not have a special domain element for bullshit?
+Maybe because predicates then get messy, e.g., $less(7,$bullshit) cannot
+be interpreted as true or false (or it can be both), so I guess a paradox
+becomes possible.
+Stephan suggests:
+An ATP system working with this syntax should have a command line flag to
+set the semantics; if an integer term or interpreted function is encountered
+without the flag set then a syntax error should be raised.
+If a real number or <TT>"</TT>double quoted<TT>"</TT> term is encountered
+with the flag set then a syntax error should be raised because such terms
+are defined to be interpreted as themselves (not integers) - see the 
+<TT>&lt;defined term></TT> entry in the TPTP syntax.
+Geoff and Stephan's email exchange:
+> I just hit a snag with the various integer types. Namely, what is the
+> type of 1? $int32? $int? $int_mach?
+> 
+> Also, do we assume that $int and $int32 are disjoint?
+
+I'm kinda in favour of the ...
+
+theory(name,usefulino).
+
+... directive. One way that could be used is to say that integers are
+uninterpreted in the TPTP only if such a directive is present, e.g.,
+1 != 2 is provable iff such a directive is present.
+-->
+
+<!-- Other options discussed
+Ability: 1. Ground arithmetic. 
+         2. SMT style. 
+         3. Integer semantics and do your best.
+Semantics: A. Integer domain
+         B1. Integers plus more domain
+         B2. B1 + use of a $int guard in formulae
+         C. Sorted logic
+3 is not compatible with B1, because then strange things happen, e.g.,
+   Axioms: f(a) = 3
+           ! [X] : f(X) = f($plus_int(X,1))
+   Conj:   f(b) = 3
+Under 3 + A this is true, because f is a constant function mappping to some
+integer (the only things in the domain (to 3 by f(a) = 3)).
+Under 3 + B1 this is not provable, because the domain can contain some
+other things.
+One option is 3 + A, because it does a lot, and allows a clean upgrade path
+to 3 + C.
+-->
+
+<!-- 
+Stuff from Peter's Hyper-space
+
++ Type of operations
+ - Evaluation functions
+ - Equality predicates
+ - Inequality predicates
+ - Combined evaluation and comparison
++ Placement of variables in evaluation
+ - Evaluation (as defined above)
+ - Solving (as defined above)
++ Built-in functions
+ - Addition and subtraction
+ - A&S and Multiplication and division
+ - A&S and M&D and Exponents and roots
+ - A&S and M&D and E&R and Log (maybe put in with exponent)
+ - A&S and M&D and E&R and L and Trigometric
+ - ... etc. ... (wow, how far can we go here?)
++ Operation complexity
+ - Presburger
+ - Linear arithmetic
+ - Non-linear arithmetic
++ Number type
+ - Integer
+ - Rational
+ - Real
+ - Complex
++ Sign
+ - Positive
+ - Non-negative
+ - All
+
+-->
+
+<P>
+The extent to which ATP systems are able to work with the interpreted
+predicates and functions may vary, from a simple ability to evaluate ground 
+terms, e.g., <TT>$plus_int(2,3)</TT> may be evaluated to <TT>5</TT>, through 
+an ability to instantiate variables in equations involving such functions, 
+e.g., <TT>$times_int(2,$uminus_int(X)) = $uminus_int($plus_int(X,2))</TT>
+may instantiate <TT>X</TT> to <TT>2</TT>, to extensive algebraic manipulation
+capability.
+
+<A NAME="Axioms">
+<H3> Axioms </H3>
+
+The syntax does not axiomatize the theory, but may be used to write
+axioms of the theory.
+If such a set of axioms is implicit, then reasoning "about" integer
+arithmetic becomes possible, e.g., 
+<PRE>    ! [X:$int] : $greater_int($succ_int(X),X)</PRE>
+becomes provable.
+
+<H3> Sample Conjectures </H3>
+
+These are sample conjectures, designed first to exercise basic arithmetic
+machinery, and then to provide increasingly hard challenges that require
+more complete treatment of arithmetic.
+If you design further examples to test particular notions, please email
+them to Geoff Sutcliffe, to be added to this list.
+<P>
+<A HREF="IntegerArithmetic.p"><TT>IntegerArithmetic.p</TT></A>
+
+<H3> Axioms for other Operators </H3>
+
+Other commonly used arithmetic operators can be defined in terms of
+the interpreted ones.
+<P>
+<A HREF="IntegerArithmetic.ax"><TT>IntegerArithmetic.ax</TT></A>
+
+<P>
+<HR><!-- ------------------------------------------------------------------ -->
+<EM>This proposal was developed by
+<A HREF="http://www4.in.tum.de/~schulz/">Stephan Schulz</A> and
+<A HREF="http://www.cs.miami.edu/~geoff/">Geoff Sutcliffe</A>, and 
+benefited from input at the 
+<A HREF="http://www.cs.miami.edu/~tptp/TPTP/TPTPTParty/2005/">
+2005 TPTP Tea Party</A>.</EM>
+<HR><!-- ------------------------------------------------------------------ -->
+</BODY>
+</HTML>
